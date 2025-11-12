@@ -1,0 +1,42 @@
+local cjson = require("cjson")
+
+local ui = {}
+
+function ui.lib(name, fields)
+	local form = {
+		form = {
+			title = loadPageTitle(),
+			fields = fields
+		}
+	}
+	Hylux.__Page[name] = form
+	return form
+end
+
+function ui.txt(name, label, required, initial)
+	return {
+		name = name,
+		label = label,
+		type = "text",
+		required = required or false,
+		initial = tostring(initial or "")
+	}
+end
+
+function ui.div()
+	return { type = "divider" }
+end
+
+function ui.opt(name, label, required, options)
+	return {
+		name = name,
+		label = label,
+		type = "choice",
+		required = required or false,
+		options = options
+	}
+end
+
+function ui.run(name)
+	return cjson.decode(app.jsonForm(cjson.encode(name)))
+end

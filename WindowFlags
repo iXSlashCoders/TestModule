@@ -1,0 +1,10 @@
+return
+{
+	NoResize = false,
+	NoTitleBar = false,
+	NoClose = false,
+	NoCollapse = false,
+	OpenOnDoubleClick = true,
+	NoMove = false,
+	NoBackground = false
+}

@@ -1,0 +1,90 @@
+return function(ReGui)
+
+	-- Rainbow Animation
+	local t = 0
+	game:GetService("RunService").RenderStepped:Connect(function(dt)
+		t = t + dt
+	end)
+
+	local function RainbowColor()
+		local r = math.sin(t * 2) * 127 + 128
+		local g = math.sin(t * 2 + 2) * 127 + 128
+		local b = math.sin(t * 2 + 4) * 127 + 128
+		return Color3.fromRGB(r, g, b)
+	end
+
+	ReGui:DefineTheme("Exyware's Rainbow Theme", {
+		AnimationTweenInfo = TweenInfo.new(0.08),
+		TextFont = Font.fromName("Inconsolata"),
+		TextSize = 13,
+		Text = ReGui.Accent.White,
+		TextDisabled = ReGui.Accent.Gray,
+		ErrorText = ReGui.Accent.Red,
+	
+		-- REPLACED WITH RAINBOW
+		FrameBg = RainbowColor(),
+		FrameBgTransparency = 0.4,
+		FrameBgActive = RainbowColor(),
+		FrameBgTransparencyActive = 0.4,
+		FrameRounding = UDim.new(0, 2),
+	
+		SliderGrab = RainbowColor(),
+		ButtonsBg = RainbowColor(),
+		CollapsingHeaderBg = RainbowColor(),
+		CollapsingHeaderText = ReGui.Accent.White,
+		CheckMark = Color3.fromRGB(0, 255, 0),
+		ResizeGrab = RainbowColor(),
+		HeaderBg = Color3.fromRGB(100, 0, 190),
+		HeaderBgTransparency = 0.7,
+		HistogramBar = ReGui.Accent.White,
+		ProgressBar = ReGui.Accent.White,
+		RegionBg = Color3.fromRGB(100, 0, 190),
+		RegionBgTransparency = 0.1,
+		Separator = RainbowColor(),
+		SeparatorTransparency = 0.5,
+		ConsoleLineNumbers = ReGui.Accent.White,
+		LabelPaddingTop = UDim.new(0, 0),
+		LabelPaddingBottom = UDim.new(0, 0),
+		MenuBar = ReGui.Accent.Black,
+		PopupCanvas = ReGui.Accent.Black,
+	
+		TabTextPaddingTop = UDim.new(0, 3),
+		TabTextPaddingBottom = UDim.new(0, 8),
+		TabText = ReGui.Accent.Gray,
+		TabBg = Color3.fromRGB(100, 0, 190),
+		TabTextActive = ReGui.Accent.White,
+
+		-- REPLACED WITH RAINBOW
+		TabBgActive = RainbowColor(),
+
+		TabsBarBg = Color3.fromRGB(36, 36, 36),
+		TabsBarBgTransparency = 1,
+		TabPagePadding = UDim.new(0, 8),
+	
+		ModalWindowDimBg = Color3.fromRGB(230, 230, 230),
+		ModalWindowDimTweenInfo = TweenInfo.new(0.2),
+	
+		WindowBg = Color3.fromRGB(0, 0, 0),
+		WindowBgTransparency = 0.05,
+	
+		Border = ReGui.Accent.Gray,
+		BorderTransparency = 0.8,
+		BorderTransparencyActive = 0.5,
+	
+		Title = ReGui.Accent.White,
+		TitleAlign = Enum.TextXAlignment.Center,
+
+		-- REPLACED WITH RAINBOW
+		TitleBarBg = RainbowColor(),
+		TitleBarTransparency = 0,
+
+		TitleActive = ReGui.Accent.White,
+
+		-- REPLACED WITH RAINBOW
+		TitleBarBgActive = RainbowColor(),
+		TitleBarTransparencyActive = 0.05,
+
+		TitleBarBgCollapsed = Color3.fromRGB(0, 0, 0),
+		TitleBarTransparencyCollapsed = 0.6,
+	})
+end
